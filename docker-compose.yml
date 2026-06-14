@@ -1,0 +1,29 @@
+services:
+  api:
+    build: .
+    image: saas-mern-api
+    container_name: saas-mern-api
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+
+  # Optional local MongoDB. Enabled only with the "local" profile:
+  #   docker compose --profile local up --build
+  # When using it, set MONGODB_URI=mongodb://mongo:27017/saas-mern in .env
+  mongo:
+    image: mongo:7
+    container_name: saas-mern-mongo
+    restart: unless-stopped
+    profiles: ["local"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
